@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – Motorized Club</title>
+  <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <!-- Meta Description -->
+  <meta name="description" content="Canadian Magazine offers expert Instagram growth and SEO services in Canada. Learn more about our mission, values, and how we help brands grow online." />
+
+  <!-- Keywords -->
+  <meta name="keywords" content="Canadian Magazine, Instagram marketing Canada, SEO Canada, digital marketing, social media agency, SEO services Toronto, Canada promotion" />
+
+  <!-- Author -->
+  <meta name="author" content="Canadian Magazine" />
+
+  <!-- Robots -->
+  <meta name="robots" content="index, follow" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://www./about.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www./about.html" />
+  <meta property="og:title" content="About Us – Motorized Club" />
+  <meta property="og:description" content="We are your go-to partner for Instagram growth and SEO services across Canada." />
+  <meta property="og:image" content="https://www.Motorized Club/assets/images/icon.png" />
+
+  <!-- Twitter Meta -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://www.Motorized Club/about.html" />
+  <meta name="twitter:title" content="About Us – " />
+  <meta name="twitter:description" content="We are your go-to partner for Instagram growth and SEO services across Canada." />
+  <meta name="twitter:image" content="https://www.MOTORIZED CLUB/assets/images/newlogo2.png" />
+
+
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js for mobile menu -->
+  <script src="https://unpkg.com/alpinejs" defer></script>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+  .mc-wrapper{
+    --bg1:#0b0f14; --bg2:#10151d; --glass: rgba(255,255,255,0.06);
+    --txt:#e9eef5; --muted:#a7b0bd; --accent:#00e0ff; --accent2:#7cffb2;
+    background: radial-gradient(1200px 800px at 10% -10%, #122030 0%, #0b0f14 40%),
+                radial-gradient(1000px 700px at 100% 10%, #0f1a26 0%, #0b0f14 50%);
+    color: var(--txt); padding: 56px 16px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+  }
+  .mc-container{max-width:1100px;margin:0 auto;}
+  .mc-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.45);
+    backdrop-filter: blur(6px);
+  }
+  .mc-title{font-size:40px; font-weight:800; text-align:center; margin:0 0 14px;}
+  .mc-sub{color:var(--muted); text-align:center; margin:0 0 28px; font-size:15px}
+  .mc-grid{display:grid; gap:22px;}
+  @media(min-width:720px){ .mc-grid.cols-3{grid-template-columns:repeat(3,1fr);} }
+
+  /* Contact cards inside */
+  .plan-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:28px;
+    transition: all 0.3s ease;
+    color: var(--txt);
+  }
+  .plan-card:hover{
+    transform:translateY(-6px);
+    border-color: var(--accent);
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+  }
+  .plan-card h3{color:var(--txt);}
+  .plan-card p{color:var(--muted);}
+  .plan-card i{font-size:32px;}
+
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="shadow-md bg-white sticky top-0 z-50" x-data="{ mobileMenu: false, serviceDropdown: false }" id="home">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-2 md:py-4">
+      <div class="flex items-center gap-4">
+        <img src="/assets/images/logo.jpeg" alt="Logo" class="rounded-full object-cover hidden md:block" width="150" height="100">
+        <img src="/assets/images/logo.jpeg" alt="Logo" class="rounded-full object-cover md:hidden" width="80" height="80">
+      </div>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-6 relative">
+        <a href="/index.html" class="text-gray-700 hover:text-blue-500 font-semibold text-sm md:text-base">Home</a>
+        <a href="/about.html" class="text-gray-700 hover:text-blue-500 font-semibold text-sm md:text-base">About Us</a>
+
+        <!-- Services Dropdown -->
+        <div class="relative" x-data="{ open: false }" @mouseleave="open = false">
+          <button @mouseenter="open = true" class="text-gray-700 hover:text-blue-500 font-semibold text-sm md:text-base flex items-center gap-1">
+            Services
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div x-show="open" class="absolute left-0 mt-2 bg-white border rounded shadow-lg py-2 w-40 z-50" x-cloak>
+           <a href="/Packages.html" class="block py-2 px-2 text-gray-700 hover:text-blue-500">Instagram</a>
+        </div>
+        </div>
+
+        <a href="/contactus.html" class="text-gray-700 hover:text-blue-500 font-semibold text-sm md:text-base">Contact Us</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <div class="md:hidden">
+        <button @click="mobileMenu = !mobileMenu" class="text-gray-700 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div x-show="mobileMenu" class="md:hidden bg-white border-t border-gray-200" x-cloak>
+    <nav class="flex flex-col items-start px-4 py-4 gap-4">
+      <a href="/index.html" class="text-gray-700 hover:text-blue-500 font-semibold">Home</a>
+      <a href="/about.html" class="text-gray-700 hover:text-blue-500 font-semibold">About Us</a>
+
+      <!-- Mobile Services Dropdown -->
+      <div x-data="{ open: false }" class="w-full">
+        <button @click="open = !open" class="w-full text-left text-gray-700 font-semibold hover:text-blue-500 flex items-center justify-between">
+          Services
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transform transition-transform" :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div x-show="open" class="mt-2 pl-4" x-cloak>
+        <a href="/Packages.html" class="block py-1 px-2 text-gray-700 hover:text-blue-500">Instagram</a>
+        </div>
+      </div>
+
+      <a href="/contactus.html" class="text-gray-700 hover:text-blue-500 font-semibold">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+
+<!-- CONTACT SECTION (Dark Glass Style) -->
+<section class="mc-wrapper" id="contact">
+  <div class="mc-container">
+    <div class="mc-card">
+      <h2 class="mc-title">Contact Us</h2>
+      <p class="mc-sub">Get in touch with our team anytime 🚀</p>
+
+      <div class="mc-grid cols-3">
+
+        <!-- Address -->
+        <div class="plan-card text-center">
+          <div class="mb-4">
+            <i class="fas fa-map-marker-alt text-3xl" style="color:var(--accent);"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Address</h3>
+          <p class="mc-small">
+            Capitol hill, Denver, Colorado, United States
+          </p>
+        </div>
+
+        <!-- Instagram (Instead of WhatsApp) -->
+        <a href="https://instagram.com/motorized_club" target="_blank" class="plan-card text-center block">
+          <div class="mb-4">
+            <i class="fab fa-instagram text-3xl" style="color:#e1306c;"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Instagram</h3>
+          <p class="mc-small">@motorized_club</p>
+        </a>
+<!-- Email -->
+<a href="mailto:Supracars3001@gmail.com" class="plan-card text-center">
+  <div class="flex flex-col items-center">
+    <div class="bg-yellow-500/20 text-yellow-400 rounded-full p-4 mb-4">
+      <i class="fas fa-envelope"></i>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Email Us</h3>
+    <p>Supracars3001@gmail.com</p>
+  </div>
+</a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER SECTION -->
+<footer class="bg-gradient-to-r from-gray-900 via-black to-gray-900 text-white mt-0">
+  <div class="max-w-7xl mx-auto px-6 py-10">
+    
+    <!-- Top Section -->
+    <div class="flex flex-col md:flex-row items-center justify-between border-b border-gray-700 pb-6">
+      <!-- Logo -->
+      <a href="/" class="flex items-center space-x-3">
+        <div class="h-12 w-12 rounded-full overflow-hidden border-2 border-gray-600 flex items-center justify-center bg-black">
+          <img src="/assets/images/logo.jpeg" alt="Motorized Club Logo" class="h-full w-full object-cover">
+        </div>
+        <span class="font-bold text-2xl">Motorized Club</span>
+      </a>
+      <p class="text-gray-400 text-sm mt-3 md:mt-0">Helping you grow on Instagram 🚀</p>
+    </div>
+
+    <!-- Middle Section (Quick Links only) -->
+    <div class="grid grid-cols-1 text-center md:text-left mt-8">
+      <div>
+        <h3 class="text-lg font-semibold mb-3">Quick Links</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="/index.html" class="hover:text-pink-500 transition">Home</a></li>
+          <li><a href="/about.html" class="hover:text-pink-500 transition">About</a></li>
+          <li><a href="/Packages.html" class="hover:text-pink-500 transition">Services</a></li>
+          <li><a href="/contactus.html" class="hover:text-pink-500 transition">Contact</a></li>
+        <li><a href="/privacypolicy.html" class="hover:text-pink-500">Privacy Policy</a></li>
+
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="flex flex-col md:flex-row items-center justify-between mt-10">
+      <p class="text-gray-400 text-sm">© 2025 Motorized Club. All rights reserved.</p>
+      
+      <a href="https://www.instagram.com/code.with.anki/" target="_blank" 
+         class="flex items-center space-x-2 mt-4 md:mt-0 px-4 py-2 bg-pink-600 rounded-full shadow-lg hover:bg-pink-500 transition transform hover:scale-105 hover:shadow-pink-500/50">
+        <!-- Instagram Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24">
+          <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm4.25 3a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5Zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Zm5-1.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/>
+        </svg>
+        <span class="font-medium">Created by Code with Anki </span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+
+
+</body>
+</html>

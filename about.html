@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – Motorized Club</title>
+  <link rel="icon" type="image/png" href="assets/images/icon.png">
+
+    <!-- Meta SEO -->
+  <meta name="description" content="Learn about Canadian Magazine — your go-to digital media source for Canadian culture, real stories, and diverse voices. Join the movement today." />
+  <meta name="keywords" content="Canadian Magazine, About Canadian Magazine, Canadian culture, Toronto media, Instagram magazine, Canada stories, youth voices, diversity in Canada" />
+  <meta name="author" content="Canadian Magazine Team" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:title" content="About Us – Canadian Magazine" />
+  <meta property="og:description" content="Explore who we are, what we do, and how Canadian Magazine is reshaping digital media in Canada." />
+  <meta property="og:image" content="https://yourdomain.com/assets/images/newlogo2.png" />
+  <meta property="og:url" content="https://yourdomain.com/about.html" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Us – Canadian Magazine" />
+  <meta name="twitter:description" content="Explore the people and vision behind Canadian Magazine – Canada’s boldest media platform." />
+  <meta name="twitter:image" content="https://yourdomain.com/assets/images/newlogo2.png" />
+
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js for mobile menu -->
+  <script src="https://unpkg.com/alpinejs" defer></script>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    .about-section {
+      background: #fdfdfd;
+      padding: 4rem 2rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    .about-section p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .custom-photo-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .custom-photo-card:hover {
+      transform: scale(1.015);
+    }
+
+    .aspect-ratio-box {
+      position: relative;
+      width: 100%;
+      padding-top: 100%;
+      overflow: hidden;
+      border-radius: 20px;
+      background-color: #fff;
+    }
+
+    .aspect-ratio-box img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: contain;
+    }
+
+    .insta-glow-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+      background-size: 300% 300%;
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 0 15px rgba(255, 0, 128, 0.5);
+      text-decoration: none;
+      transition: all 0.4s ease-in-out;
+      animation: gradientMove 5s ease infinite;
+    }
+
+    .insta-glow-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(255, 0, 128, 0.8);
+    }
+     
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="shadow-md bg-white sticky top-0 z-50" x-data="{ mobileMenu: false, serviceDropdown: false }" id="home">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-2 md:py-4">
+      <div class="flex items-center gap-4">
+        <img src="/assets/images/logo.jpeg" alt="Logo" class="rounded-full object-cover hidden md:block" width="150" height="100">
+        <img src="/assets/images/logo.jpeg" alt="Logo" class="rounded-full object-cover md:hidden" width="80" height="80">
+      </div>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-6 relative">
+        <a href="/index.html" class="text-gray-700 hover:text-blue-500 font-semibold text-sm md:text-base">Home</a>
+        <a href="/about.html" class="text-gray-700 hover:text-blue-500 font-semibold text-sm md:text-base">About Us</a>
+
+        <!-- Services Dropdown -->
+        <div class="relative" x-data="{ open: false }" @mouseleave="open = false">
+          <button @mouseenter="open = true" class="text-gray-700 hover:text-blue-500 font-semibold text-sm md:text-base flex items-center gap-1">
+            Services
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div x-show="open" class="absolute left-0 mt-2 bg-white border rounded shadow-lg py-2 w-40 z-50" x-cloak>
+         <a href="/Packages.html" class="block py-1 px-2 text-gray-700 hover:text-blue-500">Instagram</a>
+          </div>
+        </div>
+
+        <a href="/contactus.html" class="text-gray-700 hover:text-blue-500 font-semibold text-sm md:text-base">Contact Us</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <div class="md:hidden">
+        <button @click="mobileMenu = !mobileMenu" class="text-gray-700 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div x-show="mobileMenu" class="md:hidden bg-white border-t border-gray-200" x-cloak>
+    <nav class="flex flex-col items-start px-4 py-4 gap-4">
+      <a href="/index.html" class="text-gray-700 hover:text-blue-500 font-semibold">Home</a>
+      <a href="/about.html" class="text-gray-700 hover:text-blue-500 font-semibold">About Us</a>
+
+      <!-- Mobile Services Dropdown -->
+      <div x-data="{ open: false }" class="w-full">
+        <button @click="open = !open" class="w-full text-left text-gray-700 font-semibold hover:text-blue-500 flex items-center justify-between">
+          Services
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transform transition-transform" :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div x-show="open" class="mt-2 pl-4" x-cloak>
+         <a href="/Packages.html" class="block py-1   text-gray-700  px-2 hover:text-blue-500" >Instagram</a>
+        </div>
+      </div>
+
+      <a href="/contactus.html" class="text-gray-700 hover:text-blue-500 font-semibold">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<!-- ========== MOTORIZED CLUB – ABOUT + EXTRAS (Street + Family Vibe) ========== -->
+<div class="mc-wrapper" id="about">
+  <style>
+    .mc-wrapper{
+      --bg1:#0b0f14; --bg2:#10151d; --glass: rgba(255,255,255,0.06);
+      --txt:#e9eef5; --muted:#a7b0bd; --accent:#00e0ff; --accent2:#7cffb2;
+      background: radial-gradient(1200px 800px at 10% -10%, #122030 0%, #0b0f14 40%),
+                  radial-gradient(1000px 700px at 100% 10%, #0f1a26 0%, #0b0f14 50%);
+      color: var(--txt); padding: 56px 16px; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+    }
+    .mc-container{max-width:1100px;margin:0 auto;}
+    .mc-card{background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,0.45); backdrop-filter: blur(6px);}
+    .mc-title{font-size:40px; font-weight:800; text-align:center; margin:0 0 14px; letter-spacing:0.3px;}
+    .mc-sub{color:var(--muted); text-align:center; margin:0 0 28px; font-size:15px}
+    .mc-accent{background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+    .mc-p{font-size:16px; line-height:1.8; color:var(--txt); margin:10px 0;}
+    .mc-hr{height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); border:0; margin:22px 0;}
+    .mc-grid{display:grid; gap:18px;}
+    @media(min-width:720px){ .mc-grid.cols-2{grid-template-columns:1fr 1fr;} .mc-grid.cols-3{grid-template-columns:repeat(3,1fr);} }
+    .mc-chip{display:inline-flex; gap:10px; align-items:center; padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.04); font-size:13px; color:var(--muted)}
+    .mc-kicker{display:inline-block; padding:6px 12px; border-radius:999px; font-weight:700; letter-spacing:0.6px; font-size:12px;
+      background:linear-gradient(90deg, rgba(0,224,255,0.15), rgba(124,255,178,0.15)); border:1px solid rgba(255,255,255,0.14); color:var(--txt)}
+    .mc-list{margin:0; padding-left:18px}
+    .mc-list li{margin:8px 0; color:var(--txt)}
+    .mc-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .mc-btn{cursor:pointer; border:1px solid rgba(255,255,255,0.16); background:linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+      color:var(--txt); padding:12px 16px; border-radius:14px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:10px;}
+    .mc-btn:hover{transform:translateY(-2px); transition:150ms ease;}
+    .mc-note{font-size:13px; color:var(--muted)}
+    .mc-marquee{display:flex; gap:10px; overflow:auto; padding-bottom:6px; scrollbar-width:thin}
+    .mc-pill{white-space:nowrap; padding:8px 12px; border-radius:999px; border:1px dashed rgba(255,255,255,0.2); color:var(--muted); font-size:13px}
+    .mc-badges{display:flex; flex-wrap:wrap; gap:10px}
+    .mc-badge{padding:8px 12px; border-radius:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); font-size:13px; color:var(--muted)}
+    .mc-split{display:grid; gap:18px}
+    @media(min-width:920px){ .mc-split{grid-template-columns:1.2fr 0.8fr;} }
+    .mc-small{font-size:14px; color:var(--muted)}
+  </style>
+
+  <div class="mc-container">
+    <!-- HEADLINE -->
+    <div class="mc-card">
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="mc-chip">🔥 Street Mods</span>
+        <span class="mc-chip">🏎️ Supercars</span>
+        <span class="mc-chip">🛠️ Garage Life</span>
+        <span class="mc-chip">🌍 Global Family</span>
+      </div>
+      <h2 class="mc-title">About <span class="mc-accent">Motorized Club</span></h2>
+      <p class="mc-sub">The biggest car family rolling worldwide — from JDM legends to Euro classics, from stance culture to hypercar heat.</p>
+
+      <p class="mc-p">Yo fam! 👊🔥 Welcome to <strong>Motorized Club</strong> — the global hub where passion meets horsepower. From street mods to luxury beasts, we showcase it all. No matter where you’re from, if you live and breathe cars, you’re one of us.</p>
+      <p class="mc-p"><strong>Built with one dream:</strong> unite every car lover under one roof. Whether you’re wrenching on a project in your garage, flexing a supercar on city streets, or vibing at car meets — this is your home.</p>
+
+      <hr class="mc-hr"/>
+
+      <!-- HIGHLIGHTS -->
+      <div class="mc-grid cols-3">
+        <div class="mc-card">
+          <span class="mc-kicker">Highlights</span>
+          <h3 style="margin:10px 0 6px">What you’ll see</h3>
+          <ul class="mc-list">
+            <li>🔥 Wild reels & raw street vibes</li>
+            <li>🌎 Shoutouts to crews & builders worldwide</li>
+            <li>🔧 BTS from mods & garage life</li>
+            <li>🏁 Features: JDM, Euro, Muscle, Classics</li>
+          </ul>
+        </div>
+        <div class="mc-card">
+          <span class="mc-kicker">Why us</span>
+          <h3 style="margin:10px 0 6px">What makes us different</h3>
+          <ul class="mc-list">
+            <li>⚡ Community-first: cars + people + stories</li>
+            <li>🧭 Borderless culture: we’re truly global</li>
+            <li>🎥 Cinematic visuals, clean edits, real vibes</li>
+            <li>🤝 Collabs with creators, crews & brands</li>
+          </ul>
+        </div>
+        <div class="mc-card">
+          <span class="mc-kicker">Quick stats</span>
+          <h3 style="margin:10px 0 6px">At a glance</h3>
+          <div class="mc-badges">
+            <span class="mc-badge">Daily Reels</span>
+            <span class="mc-badge">UGC Features</span>
+            <span class="mc-badge">Event Coverage</span>
+            <span class="mc-badge">Giveaways</span>
+          </div>
+          <p class="mc-note" style="margin-top:8px">Tip: Tag <strong>@motorized_club</strong> & use <strong>#MotorizedClub</strong> to get featured.</p>
+        </div>
+      </div>
+
+      <hr class="mc-hr"/>
+
+      <!-- SERVICES + CTA -->
+      <div class="mc-split">
+        <div class="mc-card">
+          <span class="mc-kicker">What we do</span>
+          <h3 style="margin:10px 0 6px">Services for the community</h3>
+          <ul class="mc-list">
+            <li>📣 <strong>Promo & Features:</strong> we spotlight builds, shops, detailers, tuners.</li>
+            <li>🤝 <strong>Brand Collabs:</strong> creative campaigns, shoutouts, product showcases.</li>
+            <li>🎬 <strong>Content Packs:</strong> reels, photosets & edits for your ride or event.</li>
+            <li>🎟️ <strong>Event Coverage:</strong> meets, shows, cruises — local to international.</li>
+          </ul>
+          <div class="mc-cta">
+            <a class="mc-btn" href="https://www.instagram.com/motorized_club" target="_blank" rel="noopener">🚀 Submit your ride</a>
+            <a class="mc-btn" href="mailto:hello@motorizedclub.example">🤝 Collab with us</a>
+          </div>
+          <p class="mc-small" style="margin-top:8px">Don’t see your need here? DM us on Instagram — we reply fast.</p>
+        </div>
+
+        <div class="mc-card">
+          <span class="mc-kicker">Feature Your Ride</span>
+          <h3 style="margin:10px 0 6px">Quick checklist</h3>
+          <ul class="mc-list">
+            <li>✅ 4–8 clear photos + 1 vertical reel</li>
+            <li>✅ Car model, key mods, city/country</li>
+            <li>✅ Your @handle + builder credits</li>
+          </ul>
+          <p class="mc-note">Send via DM or email. We always credit owners, builders & photographers.</p>
+        </div>
+      </div>
+
+      <hr class="mc-hr"/>
+
+      <!-- GLOBAL PRESENCE -->
+      <div class="mc-card">
+        <span class="mc-kicker">Worldwide</span>
+        <h3 style="margin:10px 0 6px">Global car family — no borders</h3>
+        <div class="mc-marquee">
+          <span class="mc-pill">Dubai 🇦🇪</span>
+          <span class="mc-pill">Tokyo 🇯🇵</span>
+          <span class="mc-pill">London 🇬🇧</span>
+          <span class="mc-pill">New York 🇺🇸</span>
+          <span class="mc-pill">Toronto 🇨🇦</span>
+          <span class="mc-pill">Paris 🇫🇷</span>
+          <span class="mc-pill">Mumbai 🇮🇳</span>
+          <span class="mc-pill">Riyadh 🇸🇦</span>
+          <span class="mc-pill">Sydney 🇦🇺</span>
+          <span class="mc-pill">Berlin 🇩🇪</span>
+        </div>
+        <p class="mc-small" style="margin-top:8px">Hosting a meet or show? Ping us — we love covering community events.</p>
+      </div>
+
+      <hr class="mc-hr"/>
+
+      <!-- COMMUNITY RULES -->
+      <div class="mc-grid cols-2">
+        <div class="mc-card">
+          <span class="mc-kicker">Our culture</span>
+          <h3 style="margin:10px 0 6px">Community rules</h3>
+          <ul class="mc-list">
+            <li>💬 Respect everyone — owners, builders, photographers.</li>
+            <li>📸 Credit creators — tag shops & shooters.</li>
+            <li>🧯 Keep it safe — no reckless stuff in public roads.</li>
+            <li>🤝 Lift others — this is family, not a flex-off.</li>
+          </ul>
+        </div>
+        <div class="mc-card">
+          <span class="mc-kicker">Stay connected</span>
+          <h3 style="margin:10px 0 6px">Find us online</h3>
+          <ul class="mc-list">
+            <li>📸 Instagram: <strong>@motorized_club</strong></li>
+            <li>🎥 Reels every day • Stories, polls & Q&As</li>
+            <li>🏷️ Hashtags: <strong>#MotorizedClub #BuiltNotBought #CarFamily</strong></li>
+            <li>📬 Business: <a href="mailto:hello@motorizedclub.example" style="color:var(--accent)">hello@motorizedclub.example</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="mc-hr"/>
+
+      <!-- SIGN-OFF -->
+      <p class="mc-p" style="text-align:center; margin-top:6px">
+        Because this isn’t just a car page — this is a <strong>Global Car Family</strong>.  
+        You’re already riding with us. ❤️
+      </p>
+    </div>
+  </div>
+</div>
+<!-- ========== / END MOTORIZED CLUB SECTION ========== -->
+
+<!-- FOOTER SECTION -->
+<footer class="bg-gradient-to-r from-gray-900 via-black to-gray-900 text-white mt-0">
+  <div class="max-w-7xl mx-auto px-6 py-10">
+    
+    <!-- Top Section -->
+    <div class="flex flex-col md:flex-row items-center justify-between border-b border-gray-700 pb-6">
+      <!-- Logo -->
+      <a href="/" class="flex items-center space-x-3">
+        <div class="h-12 w-12 rounded-full overflow-hidden border-2 border-gray-600 flex items-center justify-center bg-black">
+          <img src="/assets/images/logo.jpeg" alt="Motorized Club Logo" class="h-full w-full object-cover">
+        </div>
+        <span class="font-bold text-2xl">Motorized Club</span>
+      </a>
+      <p class="text-gray-400 text-sm mt-3 md:mt-0">Helping you grow on Instagram 🚀</p>
+    </div>
+
+    <!-- Middle Section (Quick Links only) -->
+    <div class="grid grid-cols-1 text-center md:text-left mt-8">
+      <div>
+        <h3 class="text-lg font-semibold mb-3">Quick Links</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="/index.html" class="hover:text-pink-500 transition">Home</a></li>
+          <li><a href="/about.html" class="hover:text-pink-500 transition">About</a></li>
+          <li><a href="/Packages.html" class="hover:text-pink-500 transition">Services</a></li>
+          <li><a href="/contactus.html" class="hover:text-pink-500 transition">Contact</a></li>
+        <li><a href="/privacypolicy.html" class="hover:text-pink-500">Privacy Policy</a></li>
+
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="flex flex-col md:flex-row items-center justify-between mt-10">
+      <p class="text-gray-400 text-sm">© 2025 Motorized Club. All rights reserved.</p>
+      
+      <a href="https://www.instagram.com/code.with.anki/" target="_blank" 
+         class="flex items-center space-x-2 mt-4 md:mt-0 px-4 py-2 bg-pink-600 rounded-full shadow-lg hover:bg-pink-500 transition transform hover:scale-105 hover:shadow-pink-500/50">
+        <!-- Instagram Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-6 h-6" viewBox="0 0 24 24">
+          <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm4.25 3a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5Zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Zm5-1.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/>
+        </svg>
+        <span class="font-medium">Created by Code with Anki </span>
+      </a>
+    </div>
+  </div>
+</footer>
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+
+</body>
+</html>
